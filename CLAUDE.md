@@ -38,9 +38,17 @@ The same two checks run in CI (`.github/workflows/checks.yml`) on every PR and p
 - Keep diffs small and reviewable. Preserve existing behaviour unless the item says otherwise.
 - Add or keep tests where practical.
 - Never invent facts about Brandon and never add personal data.
-- Autonomous merge policy: Claude merges its own PR (squash, via `gh api -X PUT .../pulls/<n>/merge -f merge_method=squash`)
-  once the checks above pass and behaviour is preserved. Leave a PR open for Brandon, saying why in the body, when checks
-  fail and can't be fixed, it rewrites or deletes a large part of the app, it touches licence/credits/personal or
-  authorship info, it adds a paid or external service, or Claude is unsure it's correct. Never push to main directly,
-  never force-push main, never rewrite history. Delete the remote `claude/` branch after merging.
+- Merge policy (set by Brandon, 2026-12-24; replaces every earlier one, including any copy in a scheduled task's prompt):
+  - **Small fixes: Claude may merge its own PR** (squash, via `gh api -X PUT .../pulls/<n>/merge -f merge_method=squash`)
+    once the checks above pass. A small fix is a bug fix, typo, docs correction or test that adds nothing new for the
+    user and is quick to read.
+  - **New algorithms and features: leave the PR open until Brandon has reviewed it.** This includes new visualisers,
+    operations, buttons, quiz questions and revision content. Passing checks don't count as a review.
+  - **Also leave open**, saying why in the body: refactors that move or rewrite code, failing checks that can't be fixed,
+    changes to licence/credits/personal or authorship info, paid or external services, or anything Claude is unsure
+    about. If it isn't clearly a small fix, leave it open.
+  - Before starting a roadmap item, check the open PRs. Skip items that already have one or that depend on one.
+  - Never push to main directly, never force-push main, never rewrite history. Delete the remote `claude/` branch after merging.
 - For each item: tick it in ROADMAP.md and append a 2–4 line dated entry to LOG.md (say merged or left open), in the same branch.
+- In every PR, also add a line or two to the top of SUMMARY.md saying what changed, in words a five-year-old would follow.
+- LEARNING.md is Brandon's study guide for code written after `8af8eb5`; the `/explain-change` skill quizzes from it.
