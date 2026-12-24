@@ -9,8 +9,8 @@ For the proper explanations, see `LEARNING.md`.
 - **Quiz helper.** Type `/explain-change` and Claude teaches you one part, then quizzes you.
 - **New rule.** Claude can finish tiny fixes alone. Anything new waits for Brandon to look at it first.
 - **Heap sort is Brandon's.** Claude won't build it.
-- **Found something broken.** The "Compare Both" button on the sorting page stopped working after the tidy-up below.
-  It isn't fixed yet.
+- **Fixed a broken button.** "Compare Both" on the sorting page stopped working after the tidy-up below. It works again,
+  and a robot checker now presses it every time.
 
 ## 12 November 2026: more new things
 

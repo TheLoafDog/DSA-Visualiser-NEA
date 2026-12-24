@@ -17,7 +17,7 @@ Covers only what changed after commit `8af8eb5`. Everything up to that commit is
 | 3 | Shared hash function | MOVED | `dsa_hash.py` | 6 |
 | 4 | Sorting steps split from the UI | MOVED | `sorting_steps.py` | 7 |
 | 5 | Searching steps split from the UI | MOVED | `searching_steps.py` | 8 |
-| 6 | Shared playback frame | MOVED | `playback_frame.py` | 10 |
+| 6 | Shared playback frame | MOVED | `playback_frame.py` | 10, 22 |
 | 7 | Quick sort | NEW | `sorting_steps.py` | 11 |
 | 8 | Selection sort | NEW | `sorting_steps.py` | 12 |
 | 9 | Binary search tree | NEW | `bst_steps.py` | 14, 20 |
@@ -66,7 +66,7 @@ window skip themselves if there's no screen. On GitHub, `xvfb` provides a preten
 **Interview questions**
 1. Why test a sort on an empty list, a one-item list and a list of duplicates?
 2. What is a pytest fixture, and what does the `display` one do?
-3. All the tests pass but a button is broken. How can that happen? (There's a real example in section 6.)
+3. All the tests pass but a button is broken. How can that happen? (Section 6 has a real example.)
 
 ## 3. Shared hash function (MOVED)
 
@@ -141,16 +141,16 @@ dragging the sorting slider shows the message for the right step, and starting a
 **Why this way:** a playback fix now happens once. It's inheritance doing its normal job: shared parts in the
 parent, differences in the children. The hash table page reuses it too.
 
-**Known bug from this change:** "Compare Both" on the sorting page is broken. The move deleted `import copy` from
-`sorting_vis.py`, but `start_both` still uses `copy.deepcopy`, so clicking it gives a `NameError`. It worked at
-`8af8eb5`. No test clicks that button, so nothing caught it.
+**Bug this caused (now fixed):** the move deleted `import copy` from `sorting_vis.py`, but `start_both` still used
+`copy.deepcopy`, so clicking "Compare Both" gave a `NameError`. It worked at `8af8eb5`. No test clicked that button, so
+nothing caught it. PR 22 put the import back and added a test that does click it.
 
 **Open first:** `playback_frame.py`, then `parentFrame` in `sorting_vis.py`.
 
 **Interview questions**
 1. What does `PlaybackFrame` do, and what must each child class provide?
 2. How does the animation wait between steps without freezing the window? (Look for `after`.)
-3. How did "Compare Both" break, and what test would have caught it?
+3. How did "Compare Both" break, and how does the new test catch it?
 
 ## 7. Quick sort (NEW)
 
