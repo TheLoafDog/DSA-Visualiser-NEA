@@ -99,3 +99,23 @@ def test_restart_clears_previous_states(root):
     frame.start_sorting_simulation(data=[2, 1])
     assert len(frame.states) < first_run
     assert frame.playback_slider.cget("to") == len(frame.states) - 1
+
+
+def test_compare_both_gives_each_sort_its_own_copy_of_the_same_data(root, monkeypatch):
+    import sorting_vis
+    monkeypatch.setattr(sorting_vis.parentFrame, "run_animation", lambda self: None)
+    received = []
+    original = sorting_vis.parentFrame.start_sorting_simulation
+
+    def record(self, **kwargs):
+        received.append(kwargs["data"])
+        original(self, **kwargs)
+
+    monkeypatch.setattr(sorting_vis.parentFrame, "start_sorting_simulation", record)
+    sorting_vis.main(root, root)
+    control = [w for w in root.winfo_children() if isinstance(w, sorting_vis.controlFrame)][0]
+    control.compare_both_button.invoke()
+
+    assert len(received) == 2
+    assert received[0] == received[1] and received[0] is not received[1]
+    assert root.vis_1.data == root.vis_2.data == sorted(received[0])
