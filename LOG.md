@@ -86,3 +86,8 @@
 ## 2026-12-24 — fix "Compare Both" on the sorting page
 - Restored `import copy` in `sorting_vis.py`; PR 10 removed it but `start_both` still uses it, so the button raised a `NameError`. Line-number header updated.
 - Added a GUI test that presses the button and checks both sorts get separate copies of the same data. Merged by Claude (small fix, requested by Brandon).
+
+## 2026-12-24 — learning guide, summary, new merge policy
+- Added LEARNING.md (every change after `8af8eb5`, with Brandon's moved code marked), SUMMARY.md (the same in very simple words) and the `/explain-change` skill. Docs only, no app code changed.
+- CLAUDE.md: small fixes can be self-merged; new algorithms and features stay open for Brandon. Every PR now updates SUMMARY.md. Heap sort is tagged [needs Brandon].
+- Left open for Brandon.
