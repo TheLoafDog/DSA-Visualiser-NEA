@@ -1,9 +1,9 @@
-# Parent frame (inherits the shared bar-chart/playback base class in playback_frame.py):  Lines 23 - 94
-# Bubble Sort Class (inheritance off parent frame):     Lines 96 - 106
-# Insertion Sort (inheritance off parent frame):        Lines 108 - 118
-# Merge Sort in-place (inheritance off parent frame):   Lines 120 - 130
-# Quick Sort (inheritance off parent frame):            Lines 132 - 142
-# Selection Sort (inheritance off parent frame):        Lines 144 - 154
+# Parent frame (inherits the shared bar-chart/playback base class in playback_frame.py):  Lines 24 - 95
+# Bubble Sort Class (inheritance off parent frame):     Lines 97 - 107
+# Insertion Sort (inheritance off parent frame):        Lines 109 - 119
+# Merge Sort in-place (inheritance off parent frame):   Lines 121 - 131
+# Quick Sort (inheritance off parent frame):            Lines 133 - 143
+# Selection Sort (inheritance off parent frame):        Lines 145 - 155
 
 # The step generation (pure, no UI) now lives in sorting_steps.py:
 # Bubble Sort steps:    sorting_steps.bubble_sort_steps
@@ -12,6 +12,7 @@
 # Quick Sort steps:     sorting_steps.quick_sort_steps
 # Selection Sort steps: sorting_steps.selection_sort_steps
 
+import copy
 import customtkinter as ctk
 import random
 
